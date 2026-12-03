@@ -43,11 +43,12 @@ export function checkAvailability(
     };
   }
 
-  // AC2: reject requests longer than 120 minutes
+  // AC2: reject requests longer than 120 minutes (Issue #1: say how far over and the latest valid end)
   if (end - start > MAX_DURATION) {
+    const over = end - start - MAX_DURATION;
     return {
       available: false,
-      reason: `This booking is ${end - start} minutes, but the maximum is ${MAX_DURATION} minutes. Please choose a shorter interval.`,
+      reason: `This booking is ${end - start} minutes, which is ${over} ${over === 1 ? "minute" : "minutes"} over the ${MAX_DURATION}-minute limit. Choose an end time no later than ${minutesToLabel(start + MAX_DURATION)}, or a later start time.`,
       code: "TOO_LONG",
     };
   }
