@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "test": "node --import ./tests/register.mjs --test tests/improved.test.mjs tests/practice9.test.mjs tests/explain.test.mjs",
+    "test": "node --import ./tests/register.mjs --test tests/improved.test.mjs tests/practice9.test.mjs tests/explain.test.mjs tests/duration_feedback.test.mjs",
     "test:first": "node --import ./tests/register.mjs --test tests/first.test.mjs"
   },
   "dependencies": {

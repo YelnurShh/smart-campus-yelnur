@@ -20,7 +20,7 @@ Keep public function signatures and existing messages stable. Never weaken exist
 
 ## Verification
 Use Node 24 or later.
-node --import ./tests/register.mjs --test --test-reporter=tap tests/improved.test.mjs tests/practice9.test.mjs tests/explain.test.mjs
+node --import ./tests/register.mjs --test --test-reporter=tap tests/improved.test.mjs tests/practice9.test.mjs tests/explain.test.mjs tests/duration_feedback.test.mjs
 npm run lint
 npm run typecheck
 npm run build
