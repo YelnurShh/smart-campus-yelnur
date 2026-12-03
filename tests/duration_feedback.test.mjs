@@ -39,8 +39,9 @@ test("D03 - 121 minutes (12:00-14:01) is rejected with clear feedback", () => {
   assert.match(r.reason, /no later than 14:00/);
 });
 
-test("D04 - 150 minutes uses the plural form and the right latest end", () => {
-  const r = checkAvailability(makeRoom(), 600 + 90, 690 + 150, NOW);
+test("D04 - 150 minutes (11:30-14:00) uses the plural form and the right latest end", () => {
+  const r = checkAvailability(makeRoom(), 690, 840, NOW);
+  assert.equal(r.available, false);
   assert.equal(r.code, "TOO_LONG");
   assert.match(r.reason, /30 minutes over the 120-minute limit/);
   assert.match(r.reason, /no later than 13:30/);
@@ -63,11 +64,12 @@ test("D07 - adjacent intervals 09:30-10:00 and 11:00-12:00 stay available", () =
   assert.equal(checkAvailability(makeRoom(), 660, 720, NOW).code, "AVAILABLE");
 });
 
-test("D08 - existing bookings are unchanged after all checks", () => {
-  const room = makeRoom();
-  const before = structuredClone(room.bookings);
-  for (const [s, e] of [[720, 720], [720, 840], [720, 841], [630, 690], [570, 600], [660, 720]]) {
-    checkAvailability(room, s, e, NOW);
+test("D08 - existing bookings are unchanged after all checks (open and blocked room)", () => {
+  for (const room of [makeRoom(), makeRoom(true)]) {
+    const before = structuredClone(room.bookings);
+    for (const [s, e] of [[720, 720], [720, 840], [720, 841], [630, 690], [570, 600], [660, 720]]) {
+      checkAvailability(room, s, e, NOW);
+    }
+    assert.deepEqual(room.bookings, before);
   }
-  assert.deepEqual(room.bookings, before);
 });
